@@ -7,7 +7,7 @@ import sqlite3
 
 
 app = Flask(__name__)
-import sqlite3
+app.secret_key = "secret"
 
 def init_db():
     conn = sqlite3.connect("users.db")
@@ -21,6 +21,8 @@ def init_db():
     """)
     conn.commit()
     conn.close()
+
+init_db()
 # secret de session a changer en production
 app.secret_key = "change_this_secret_key"
 
