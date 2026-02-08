@@ -5,6 +5,10 @@ from flask import Flask, render_template, request, redirect, url_for, session
 from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
 
+
+app = Flask(__name__)
+import sqlite3
+
 def init_db():
     conn = sqlite3.connect("users.db")
     cursor = conn.cursor()
@@ -17,8 +21,6 @@ def init_db():
     """)
     conn.commit()
     conn.close()
-app = Flask(__name__)
-
 # secret de session a changer en production
 app.secret_key = "change_this_secret_key"
 
