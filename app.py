@@ -11,12 +11,13 @@ app.secret_key = "secret"
 
 def init_db():
     conn = sqlite3.connect("users.db")
-    cursor = conn.cursor()
-    cursor.execute("""
+    conn.execute("drop table if exists users")
+    conn.execute("""
         create table if not exists users (
             id integer primary key autoincrement,
             username text unique not null,
-            password text not null
+            password_hash text not null,
+            created_at integer not null
         )
     """)
     conn.commit()
