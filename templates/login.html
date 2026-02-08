@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>connexion</title>
+   <link rel="stylesheet" href="/static/starwars.css">
+</head>
+<body class="theme-red">
+  <div class="container">
+    <div class="scene">
+      <div class="card">
+        <h1>connexion</h1>
+        <p class="subtitle">entre ton pseudo</p>
+
+        {% if error %}
+          <div class="alert">{{ error }}</div>
+        {% endif %}
+
+        <form class="form" method="post">
+          <div class="field">
+            <label>pseudo</label>
+            <input name="username" placeholder="rodav_3" value="{{ username }}" required>
+          </div>
+
+          <div class="field">
+            <label>mot de passe</label>
+            <input name="password" type="password" placeholder="********" required>
+          </div>
+
+          <button type="submit">se connecter</button>
+        </form>
+
+        <div class="footer-links">
+          <span>pas de compte ?</span>
+          <a href="/register">creer un compte</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

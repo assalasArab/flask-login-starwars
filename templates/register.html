@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>inscription</title>
+   <link rel="stylesheet" href="/static/starwars.css">
+</head>
+<body class="theme-green">
+  <div class="container">
+    <div class="scene">
+      <div class="card">
+        <h1>creer un compte</h1>
+        <p class="subtitle">rejoins le serveur</p>
+
+        {% if error %}
+          <div class="alert">{{ error }}</div>
+        {% endif %}
+
+        <form class="form" method="post">
+          <div class="field">
+            <label>pseudo</label>
+            <input name="username" placeholder="nikana_12" value="{{ username }}" required>
+          </div>
+
+          <div class="field">
+            <label>mot de passe</label>
+            <input name="password" type="password" placeholder="********" required>
+          </div>
+
+          <button type="submit">creer le compte</button>
+        </form>
+
+        <div class="footer-links">
+          <span>deja un compte ?</span>
+          <a href="/login">connexion</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
