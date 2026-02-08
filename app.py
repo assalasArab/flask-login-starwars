@@ -3,7 +3,20 @@ import time
 import sqlite3
 from flask import Flask, render_template, request, redirect, url_for, session
 from werkzeug.security import generate_password_hash, check_password_hash
+import sqlite3
 
+def init_db():
+    conn = sqlite3.connect("users.db")
+    cursor = conn.cursor()
+    cursor.execute("""
+        create table if not exists users (
+            id integer primary key autoincrement,
+            username text unique not null,
+            password text not null
+        )
+    """)
+    conn.commit()
+    conn.close()
 app = Flask(__name__)
 
 # secret de session a changer en production
